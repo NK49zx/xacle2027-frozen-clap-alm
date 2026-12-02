@@ -1,0 +1,58 @@
+run_name: p48_a2b_aur7_s42
+data_root: data/XACLE_dataset
+features_dir: features
+encoder: m2d_clap+laion_clap+finelap+glap+ms_clap+mga_clap
+protocol: official
+seed: 42
+device: cpu
+output_dir: outputs
+head:
+  type: official
+  hidden_dim: 1024
+  output_dim: 256
+  dropout: 0.3
+  normalize: true
+  cosine:
+  - 768
+  - 512
+  - 1024
+  - 1024
+  - 1024
+  - 1024
+  pair_features: 2
+train:
+  epochs: 60
+  batch_size: 12
+  drop_last: true
+  lr: 2.0e-05
+  weight_decay: 1.0e-05
+  optimizer: adam
+  scheduler: plateau
+  patience: 10
+  loss: official
+  official_loss:
+    loss_weights:
+    - 1.0
+    - 0.5
+    clipped_mse:
+      tau: 0.25
+      beta: 0.99
+      cbl: true
+    contrastive:
+      margin: 0.1
+      beta: 0.99
+      cbl: true
+  rank_weight: 0.0
+  log_every: 1
+  wa:
+    decay: 0.8
+  mix:
+    weight: 0.1
+    margin: 0.1
+    batch: 8
+    triplets: data/x4/triplets.csv
+  balance:
+    power: 0.5
+pairs:
+- qwen_g5
+- aurola7b

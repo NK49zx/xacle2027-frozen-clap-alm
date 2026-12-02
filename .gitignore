@@ -1,0 +1,13 @@
+# data, features, models and run outputs are never part of this repository
+data/
+features/
+outputs/
+external/
+models/
+*.pt
+*.pth
+*.npz
+*.wav
+*.csv
+__pycache__/
+.venv/
