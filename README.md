@@ -120,7 +120,7 @@ Data:
 
 ## Exactness
 
-With this code, `scripts/predict.py` reproduced the submitted evaluation predictions exactly from the stored features and trained heads of the four systems. The match scores of step 3 are computed in half precision on GPUs and can vary slightly between runs. On 300 check pairs, two runs of the Qwen2.5-Omni-7B scoring differed by at most 0.0077 in the normalized probability of "yes", while two runs of AuroLA-rerank gave identical scores. Features rebuilt from new scoring runs are therefore not guaranteed to equal the submitted ones.
+With this code, `scripts/predict.py` reproduced the submitted evaluation predictions exactly from the stored features and trained heads of the four systems. The four heads were trained on CPU with 12 PyTorch threads (the count is stored in `outputs/<run_name>/ckpt/state.pt`). Retraining system 1 with this code and 12 threads (`OMP_NUM_THREADS=12`) on the stored features reproduced its trained head and its validation and test metrics exactly. The exact match was checked with 12 threads only. Embeddings extracted again with this code for the first 20 training pairs matched the stored embeddings of all seven encoders to within 2 × 10⁻⁶. The match scores of step 3 are computed in half precision on GPUs and can vary slightly between runs. On 300 check pairs, two runs of the Qwen2.5-Omni-7B scoring differed by at most 0.0077 in the normalized probability of "yes", while two runs of AuroLA-rerank gave identical scores. Features rebuilt from new scoring runs are therefore not guaranteed to equal the submitted ones.
 
 ## License
 
